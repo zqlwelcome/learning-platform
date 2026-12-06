@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initMainTabs();
     initLearningCtas();
     initSubTabs();
+    activateWeChatEntry();
     loadMarketData();
 
     initPullRefresh();
@@ -34,6 +35,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadAlerts();
     setInterval(() => loadHotNews(true), 5 * 60 * 1000);
 });
+
+function activateWeChatEntry() {
+    const view = new URLSearchParams(window.location.search).get('view');
+    if (view === 'learn') {
+        activateMainTab('ai-pm');
+        return;
+    }
+    if (view === 'news') {
+        activateMainTab('finance');
+        document.querySelector('.sub-tab[data-sub="realtime"]')?.click();
+    }
+}
 
 function renderAfterworkGreeting() {
     const pick = {
